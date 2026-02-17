@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Contas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Gerenciador de Contas</h1>
+            <div class="header-controls">
+                <div class="month-selector">
+                    <label for="monthSelect">Mês:</label>
+                    <select id="monthSelect"></select>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Coluna Esquerda - Débitos -->
+            <div class="debitos-column">
+                <div class="column-header">
+                    <h2>💰 DÉBITOS</h2>
+                    <button class="btn-add" onclick="openModal('debito')">+ Novo Débito</button>
+                </div>
+                
+                <div class="cards-container" id="debitosContainer">
+                    <!-- Cards de débitos serão inseridos aqui -->
+                </div>
+
+                <div class="total-container debito-total">
+                    <span>Total Débitos:</span>
+                    <span id="totalDebitos">R$ 0,00</span>
+                </div>
+            </div>
+
+            <!-- Coluna Direita - Contas -->
+            <div class="contas-column">
+                <div class="column-header">
+                    <h2>📝 CONTAS</h2>
+                    <button class="btn-add" onclick="openModal('conta')">+ Nova Conta</button>
+                </div>
+                
+                <div class="cards-container" id="contasContainer">
+                    <!-- Cards de contas serão inseridos aqui -->
+                </div>
+
+                <div class="total-container conta-total">
+                    <span>Total Contas:</span>
+                    <span id="totalContas">R$ 0,00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barra de Resultado Final -->
+        <div class="resultado-final">
+            <div class="result-item devendo">
+                <span>SALDO:</span>
+                <span id="devendo">R$ 0,00</span>
+            </div>
+            <div class="result-item saldo">
+                <span>DEVENDO:</span>
+                <span id="saldoFinal">R$ 0,00</span>
+            </div>
+        </div>
+
+        <!-- Modal para adicionar/editar -->
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h3 id="modalTitle">Adicionar</h3>
+                <form id="itemForm">
+                    <input type="hidden" id="itemId">
+                    <input type="hidden" id="itemType">
+                    
+                    <div class="form-group">
+                        <label for="itemName">Nome:</label>
+                        <input type="text" id="itemName" required placeholder="Ex: INTERNET, ENERGIA...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="itemValue">Valor (R$):</label>
+                        <input type="number" id="itemValue" step="0.01" min="0" required placeholder="0,00">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="itemDay">DIA DE RECEBER OU PAGAR:</label>
+                        <input type="number" id="itemDay" min="1" max="31" required placeholder="Digite o dia (1-31)">
+                    </div>
+                    
+                    <button type="submit" class="btn-save">Salvar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+      
+    <!-- Adicione isso no <head> do seu HTML -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
