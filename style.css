@@ -195,6 +195,14 @@ header h1 {
 .card-info p {
     color: #718096;
     font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.card-info p::before {
+    content: "📅";
+    font-size: 0.8rem;
 }
 
 .card-value {
@@ -417,20 +425,21 @@ header h1 {
 }
 
 /* ===== VERSÃO CELULAR ===== */
-/* ===== VERSÃO CELULAR ===== */
-/* Só ativa quando a tela for menor que 768px */
 @media (max-width: 768px) {
     body {
         padding: 0;
-        overflow: hidden;
+        overflow: auto; /* MUDA PARA AUTO - AGORA TEM SCROLL */
         background: #f7fafc;
     }
 
     .container {
-        height: 100vh;
+        height: auto; /* ALTURA AUTOMÁTICA */
+        min-height: 100vh;
         max-width: 100%;
         border-radius: 0;
         box-shadow: none;
+        overflow: visible; /* MUDA PARA VISIBLE */
+        display: block; /* MUDA PARA BLOCK */
     }
 
     header {
@@ -439,6 +448,7 @@ header h1 {
         position: sticky;
         top: 0;
         z-index: 10;
+        width: 100%;
     }
 
     header h1 {
@@ -473,23 +483,30 @@ header h1 {
         gap: 10px;
         padding: 10px;
         background: #f7fafc;
-        overflow-y: auto; /* Main content ainda tem scroll */
+        overflow: visible; /* REMOVE O SCROLL DAQUI */
+        min-height: auto;
+        height: auto;
+        display: block; /* MUDA PARA BLOCK */
     }
 
     .debitos-column, .contas-column {
         padding: 12px;
         border-radius: 10px;
         box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        display: flex;
-        flex-direction: column;
-        max-height: none;
-        min-height: 200px; /* Altura mínima para as colunas */
+        display: block; /* MUDA PARA BLOCK */
+        min-height: auto;
+        overflow: visible;
+        margin-bottom: 15px; /* ESPAÇO ENTRE AS COLUNAS */
+    }
+
+    .debitos-column {
+        margin-bottom: 15px;
     }
 
     .column-header {
         margin-bottom: 12px;
         padding-bottom: 8px;
-        flex-shrink: 0;
+        display: flex;
     }
 
     .column-header h2 {
@@ -502,32 +519,22 @@ header h1 {
     }
 
     .cards-container {
-        flex: 1;
-        max-height: 300px; /* Altura máxima para os cards */
-        min-height: 150px; /* Altura mínima para os cards */
-        overflow-y: auto; /* AGORA TEM SCROLL NOVAMENTE */
+        max-height: 250px; /* MANTÉM ALTURA MÁXIMA */
+        min-height: 150px;
+        overflow-y: auto; /* MANTÉM SCROLL NOS CARDS */
         margin-bottom: 10px;
         padding-right: 5px;
+        display: block;
     }
 
-    /* Scrollbar personalizada para celular */
     .cards-container::-webkit-scrollbar {
         width: 4px;
-    }
-
-    .cards-container::-webkit-scrollbar-track {
-        background: #e2e8f0;
-        border-radius: 3px;
-    }
-
-    .cards-container::-webkit-scrollbar-thumb {
-        background: #a0aec0;
-        border-radius: 3px;
     }
 
     .card {
         padding: 12px;
         margin-bottom: 8px;
+        display: flex;
     }
 
     .card-info h4 {
@@ -558,7 +565,7 @@ header h1 {
         padding: 10px 12px;
         font-size: 1.2rem;
         margin-top: 5px;
-        flex-shrink: 0;
+        display: flex;
     }
 
     .total-container span:first-child {
@@ -573,7 +580,8 @@ header h1 {
         padding: 12px 15px;
         gap: 10px;
         background: #2d3748;
-        flex-shrink: 0;
+        display: grid;
+        width: 100%;
     }
 
     .result-item {
@@ -648,7 +656,7 @@ header h1 {
     }
 
     .cards-container {
-        max-height: 250px; /* Altura um pouco menor em telas muito pequenas */
+        max-height: 200px;
     }
 
     .card {
@@ -694,7 +702,8 @@ header h1 {
 /* Ajuste para telas muito pequenas em paisagem */
 @media (max-width: 768px) and (orientation: landscape) {
     .main-content {
-        grid-template-columns: 1fr 1fr; /* Volta para 2 colunas em landscape */
+        grid-template-columns: 1fr 1fr;
+        display: grid;
     }
 
     header {
@@ -710,10 +719,10 @@ header h1 {
     }
 
     .debitos-column, .contas-column {
-        min-height: 150px;
+        margin-bottom: 0;
     }
 
     .cards-container {
-        max-height: 120px; /* Altura menor em landscape */
+        max-height: 120px;
     }
 }
